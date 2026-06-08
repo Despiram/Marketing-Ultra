@@ -1,0 +1,23 @@
+<!--
+  Marketing Ultra — CTA Prompt Box
+  Componente reutilizable para artículos con herramienta protagonista.
+
+  Requiere: mu-prompt-box.css cargado en el <head> del sitio.
+  En soymarketingultra.com está inyectado via Astra Custom Layout (Hook #1825).
+-->
+
+<div class="mu-prompt-box">
+  <div class="mu-prompt-bar">
+    <span class="mu-prompt-bar__icon">▶</span>
+    <span class="mu-prompt-bar__title">¿Quieres probarlo tú mismo?</span>
+  </div>
+  <div class="mu-prompt-body">
+    <p>Copia esto y pégalo en <strong>Claude Code</strong>, <strong>Cursor</strong> o tu asistente de código favorito:</p>
+  </div>
+  <div class="mu-prompt-code-wrap">
+    <pre class="mu-prompt-code">Quiero montar <span class="hl-tool">[herramienta]</span> en mi proyecto. Instala <span class="hl-tool">[herramienta]</span> (<span class="hl-url">[URL del repo/web]</span>), configúralo para [caso de uso], y haz una prueba con [test concreto] para verificar que funciona.</pre>
+  </div>
+  <div class="mu-prompt-foot">
+    <p><strong>No necesitas saber programar.</strong> El asistente se encarga de la instalación, la configuración y las pruebas.</p>
+  </div>
+</div>

@@ -1,0 +1,178 @@
+/* Marketing Ultra — CTA Prompt Box
+   CSS para el componente de prompt copy-paste en artículos.
+
+   Uso en WordPress:
+   - Pegar en WP Admin → Apariencia → Personalizar → CSS Adicional
+   - O crear un Astra Custom Layout (Hook) con action: wp_head
+
+   Uso standalone:
+   - Incluir en el <head> de la página
+*/
+
+.mu-prompt-box {
+  max-width: 720px;
+  margin: 40px auto;
+  background: #fff;
+  border: 3px solid #3CE595;
+  border-radius: 28px;
+  box-shadow: 8px 8px 0 0 #0F172A;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.mu-prompt-box:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 0 #0F172A;
+}
+
+.mu-prompt-bar {
+  background: #3CE595;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 3px solid #20C078;
+  position: relative;
+  overflow: hidden;
+}
+.mu-prompt-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(255,255,255,.12) 8px,
+    rgba(255,255,255,.12) 16px
+  );
+  pointer-events: none;
+}
+
+.mu-prompt-bar__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  background: #0F172A;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: #3CE595;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.mu-prompt-bar__title {
+  font-weight: 700;
+  font-size: 20px;
+  color: #0F172A;
+  position: relative;
+  z-index: 1;
+}
+
+.mu-prompt-body {
+  padding: 28px 28px 8px;
+}
+.mu-prompt-body p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #2A3344;
+  margin-bottom: 20px;
+}
+
+.mu-prompt-code-wrap {
+  margin: 0 28px 24px;
+  position: relative;
+}
+
+.mu-prompt-code {
+  background: #181823;
+  color: #E8EBF0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 2px solid #2A3344;
+  white-space: pre-wrap;
+  word-break: break-word;
+  display: block;
+  overflow-x: auto;
+}
+.mu-prompt-code .hl-tool {
+  color: #3CE595;
+}
+.mu-prompt-code .hl-url {
+  color: #3AA6B9;
+  text-decoration: underline;
+  text-decoration-color: rgba(58,166,185,.4);
+}
+
+.mu-prompt-foot {
+  padding: 0 28px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mu-prompt-foot p {
+  font-size: 14px;
+  color: #454F5E;
+  line-height: 1.45;
+  margin: 0;
+}
+.mu-prompt-foot strong {
+  color: #0F172A;
+}
+
+.mu-prompt-cta-strip {
+  border-top: 2px dashed #E8EBF0;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mu-prompt-cta-label {
+  font-weight: 700;
+  font-size: 18px;
+  color: #3AA6B9;
+}
+
+.mu-prompt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 999px;
+  padding: 12px 22px;
+  text-decoration: none;
+  background: #3CE595;
+  color: #0F172A;
+  border: 2px solid #20C078;
+  box-shadow: 0 4px 0 0 #168A55;
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+.mu-prompt-btn:hover {
+  background: #2DDF8A;
+  color: #0F172A;
+  text-decoration: none;
+}
+.mu-prompt-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #168A55;
+}
+
+@media (max-width: 560px) {
+  .mu-prompt-bar { padding: 12px 20px; }
+  .mu-prompt-bar__title { font-size: 18px; }
+  .mu-prompt-body { padding: 20px 20px 6px; }
+  .mu-prompt-code-wrap { margin: 0 20px 20px; }
+  .mu-prompt-code { font-size: 13px; padding: 16px 18px; }
+  .mu-prompt-foot { padding: 0 20px 20px; }
+  .mu-prompt-cta-strip { padding: 16px 20px; }
+}
